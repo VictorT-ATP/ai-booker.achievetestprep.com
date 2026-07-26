@@ -5,6 +5,7 @@ from logging.config import dictConfig
 import logging
 from api.urls import api_bp
 import os
+from api.constants import ALLOWED_HOSTS
 
 load_dotenv()
 mimetypes.add_type('text/javascript', '.js')
@@ -45,7 +46,7 @@ def create_app():
     app.jinja_env.variable_end_string = ']]'
     app.logger.setLevel(logging.DEBUG if os.getenv(
         "FLASK_DEBUG", "true").lower() == "true" else logging.INFO)
-    app.config['ALLOWED_HOSTS'] = os.getenv("ALLOWED_HOSTS","")
+    app.config['ALLOWED_HOSTS'] = ALLOWED_HOSTS
     return app
 
 # Dashboard

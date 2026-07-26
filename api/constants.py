@@ -1,4 +1,5 @@
 import os
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS","")
 AI_BOOKER_API_URL = os.getenv("AI_BOOKER_API_URL","")
 AI_BOOKER_API_SECRET = os.getenv("AI_BOOKER_API_SECRET","")
 ELEVENLABS_APIKEY = os.getenv("ELEVENLABS_APIKEY","")

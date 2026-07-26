@@ -22,9 +22,9 @@ def access_validation():
         abort(403, description="Forbidden: Invalid Client")
 
 @api_bp.route("/status-details")
-@api_bp.route("/status-details/{agent_id}")
+@api_bp.route("/status-details/<agent_id>")
 def get_status_details_endpoint(agent_id=None):
-    return {'what': 'yes'} #get_status_details(agent_id)
+    return get_status_details(agent_id)
 
 
 @api_bp.route("/status")

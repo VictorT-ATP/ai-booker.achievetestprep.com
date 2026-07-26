@@ -33,8 +33,8 @@
     </select>
     <button class="pure-button color-primary bg-light-primary group-end" @click.stop="refresh(agentId)">Refresh</button>
 </template>
-<script type="module" defer src="static/js/components/dashboard.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" defer src="static/js/components/dashboard.js"></script>
 <script>
 
     // Set a new height
@@ -54,26 +54,9 @@
         cutout: '45%',
         hoverOffset: 4
     }
-    barCfg = Object.assign({}, configBase)
-    barCfg['indexAxis']='y'
-
     graphHeight = window.innerHeight * 0.235;
-    let ctx = document.getElementById('globalView');
-    ctx.height = graphHeight;
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['Booked', 'Answered', 'Voicemail', 'Failed'],
-            datasets: [{
-                label: '# of Calls',
-                data: [0,11,245,240],
-                borderWidth: 1
-            }]
-        },
-        options: barCfg
-    });
 
-    ctx = document.getElementById('campaignView');
+    let ctx = document.getElementById('campaignView');
     ctx.height = graphHeight;
 
     dntCfg = Object.assign({}, configBase)
