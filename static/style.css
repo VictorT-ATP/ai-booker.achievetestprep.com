@@ -30,6 +30,10 @@
   color: var(--color-primary);
 }
 
+.opacity-1 {
+  opacity: .1;
+}
+
 .bg-light-primary {
   background: var(--color-light-primary);
 }

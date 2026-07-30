@@ -26,7 +26,6 @@ def access_validation():
 def get_status_details_endpoint(agent_id=None):
     return get_status_details(agent_id)
 
-
 @api_bp.route("/status")
 def get_status_endpoint():
     return {'what': 'yes'}

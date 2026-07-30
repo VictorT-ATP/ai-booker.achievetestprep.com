@@ -6,5 +6,5 @@ def __request(method, endpoint, data=None):
     return base_request(f'{AI_BOOKER_API_URL}{endpoint}', method, headers=headers, data=data)
 
 def get_status_details(agent_id=''):
-    response = __request("GET", f'/api/service/status-details/{agent_id}')
+    response = __request("GET", f'/service/status-details/{agent_id}')
     return response.json()

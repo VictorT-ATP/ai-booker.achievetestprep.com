@@ -9,6 +9,10 @@ dotenv = "*"
 flask-limiter = "*"
 requests = "*"
 elevenlabs = "*"
+flask-login = "*"
+werkzeug = "*"
+flask-sqlalchemy = "*"
+pymysql = "*"
 
 [dev-packages]
 

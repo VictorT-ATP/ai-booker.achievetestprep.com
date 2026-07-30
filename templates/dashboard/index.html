@@ -1,78 +1,50 @@
 {% extends 'container.html' %} {% block body %}
-<div id="app" class="center"></div>
-<div class="pure-g">
-    <div class="pure-u-1-2">
-        <h3>Today's Calls Stats</h3>
-        <canvas id="globalView"></canvas>
-    </div>
-    <div class="pure-u-1-2">
-        <h3>Campaigns Distribution</h3>
-        <canvas id="campaignView"></canvas>
-    </div>
-</div>
+<div id="app"></div>
 {% endblock %}
 {% block script %}
 <template id="dashboard-template">
-    <select
-            v-model="agentId" @click.stop="refresh(agentId)"
-    class="group-start color-primary bg-light-primary">
-    <option class="bg-gray-600 p-2" disabled value="-">
-        > Select Agent <
-    </option>
-    <option v-for="agent in agents" :value="agent.id" class="bg-gray-600 p-2">
-        {{agent.name}}
-    </option>
-        border: none;
-        background: var(--color-light-primary);
-        padding: .3rem;
-        border-radius: 20px;
-        font-size: .9rem;
-        text-align: right;
-        color: var(--color-primary);
-    ))}
-    </select>
-    <button class="pure-button color-primary bg-light-primary group-end" @click.stop="refresh(agentId)">Refresh</button>
+    <div class="center">
+        <select
+        v-model="agentId" @click.stop="refresh(agentId)"
+        class="group-start color-primary bg-light-primary">
+        <option class="bg-gray-600 p-2" disabled value="-">
+            > Select Agent <
+        </option>
+        <option v-for="agent in agents" :value="agent.id" class="bg-gray-600 p-2">
+            {{agent.name}}
+        </option>
+            border: none;
+            background: var(--color-light-primary);
+            padding: .3rem;
+            border-radius: 20px;
+            font-size: .9rem;
+            text-align: right;
+            color: var(--color-primary);
+        ))}
+        </select>
+        <button class="pure-button color-primary bg-light-primary group-end" @click.stop="refresh(agentId)">Refresh</button>
+    </div>
+    <div class="pure-g" v-if="agentId">
+        <div class="pure-u-1-2">
+            <div>
+                <h3 class="center">Today's Calls Stats</h3>
+                <div v-if="isLoadingData" class="center py-lg opacity-1">
+                    <i class="fa-classic fa-spinner fa-spin fa-5x"></i>
+                </div>
+            </div>
+            <canvas id="globalView"></canvas>
+        </div>
+        <div class="pure-u-1-2">
+            <div>
+                <h3 class="center">Campaigns Distribution</h3>
+                <div v-if="isLoadingData" class="center py-lg opacity-1">
+                    <i class="fa-classic fa-spinner fa-spin fa-5x"></i>
+                </div>
+            </div>
+            <canvas id="campaignView"></canvas>
+        </div>
+    </div>
 </template>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" defer src="static/js/components/dashboard.js"></script>
-<script>
-
-    // Set a new height
-    const configBase = {
-        backgroundColor: [
-            'rgb(255 99 132/ 0.7)',
-            'rgb(54 162 235/ 0.7)',
-            'rgb(255 205 86 / 0.7)',
-            'rgb(124 211 77 / 0.7)'
-        ],
-        borderColor: [
-            'rgb(255, 99, 132)',
-            'rgb(54, 162, 235)',
-            'rgb(255, 205, 86)',
-            'rgb(124 211 77)'
-        ],
-        cutout: '45%',
-        hoverOffset: 4
-    }
-    graphHeight = window.innerHeight * 0.235;
-
-    let ctx = document.getElementById('campaignView');
-    ctx.height = graphHeight;
-
-    dntCfg = Object.assign({}, configBase)
-    dntCfg = {...dntCfg, scales: {x: {display: true}}}
-
-    new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            labels: ['Getting Cold', 'Cold Never Spoke to', 'New Lead No Apt Status', 'New Lead First Day'],
-            datasets: [{
-                label: '# of Calls',
-                data: [83,138,260,15],
-                borderWidth: 1
-            }]
-        },
-        options: dntCfg
-    });
-</script>
 {% endblock %}

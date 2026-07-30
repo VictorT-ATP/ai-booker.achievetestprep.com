@@ -1,4 +1,5 @@
 import { fetchInfo } from './apiService.js'
+import { drawGraph} from "./graphDrawer.js";
 // Set a new height
 const configBase = {
     backgroundColor: [
@@ -17,72 +18,53 @@ const configBase = {
     hoverOffset: 4
 }
 
-function drawGraph(tagId, cfg, graphType, data) {
-    let graphHeight = window.innerHeight * 0.235;
-    let ctx = document.getElementById(tagId);
-    ctx.height = graphHeight;
-    const existingChart = Chart.getChart(tagId);
-    if (existingChart) {
-        existingChart.destroy();
-    }
-    new Chart(ctx, {
-        type: graphType,
-        data: {
-            labels: Object.keys(data),
-            datasets: [{
-                label: '# of Calls',
-                data: Object.values(data),
-                borderWidth: 1
-            }]
-        },
-        options: cfg
-    });
+const DEFAULT_AGENT_ID = 'defaultAgentId'
 
-    ctx = document.getElementById('campaignView');
-    ctx.height = graphHeight;
-}
-
-/*
-
-let dntCfg = Object.assign({}, configBase)
-dntCfg = {...dntCfg, scales: {x: {display: true}}}
-
-new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Getting Cold', 'Cold Never Spoke to', 'New Lead No Apt Status', 'New Lead First Day'],
-        datasets: [{
-            label: '# of Calls',
-            data: [83,138,260,15],
-            borderWidth: 1
-        }]
-    },
-    options: dntCfg
-});
-*/
 const app = Vue.createApp({
     data() {
         return { agentId: '',
-        agents: []}
+            isLoadingAgents: false,
+            isLoadingData: false,
+            agents: []}
     },
     methods: {
         async refresh(agentId) {
-            const response = await fetchInfo('/api/v1/status-details/' + agentId)
+            localStorage.setItem(DEFAULT_AGENT_ID,agentId)
+            this.isLoadingData = true;
+            const details = await fetchInfo('/api/v1/status-details/' + agentId)
+            const metrics = details.count_details
             let barCfg = Object.assign({}, configBase)
             barCfg['indexAxis']='y'
-            const data = {
-                'Booked' : 0,
-                'Answered': 11,
-                'Voicemail' : 245,
-                'Failed' : 240
+            let data = {
+                'Booked' : metrics.booked,
+                'Answered': metrics.success,
+                'Voicemail' : metrics.voicemail,
+                'Failed' : metrics.subtotal - (metrics.voicemail + metrics.success)
             }
-            drawGraph('globalView', barCfg, 'bar',data)
-            console.log(response)
+            this.isLoadingData = false;
+            const graphHeight = 300;//window.innerHeight * 0.235;
+            drawGraph('globalView', barCfg, 'bar',data, graphHeight)
+
+            let dntCfg = Object.assign({}, configBase)
+            dntCfg = {...dntCfg, scales: {x: {display: true}}}
+            data = {}
+            metrics.campaigns.forEach(m=> data[m.name] = m.subtotal);
+            drawGraph('campaignView', dntCfg, 'doughnut',data, graphHeight)
         }
     },
     async mounted() {
+        this.isLoadingAgents = true
         this.agents = await fetchInfo('/api/v1/agents')
-        if(this.agents.length > 0) this.agentId = this.agents[0].id
+        this.isLoadingAgents = false
+        if(this.agents.length > 0) {
+            const prevAgentId = localStorage.getItem(DEFAULT_AGENT_ID)
+            if(prevAgentId && this.agents.filter(a=>a.id === prevAgentId).length > 0) {
+                this.agentId = prevAgentId
+            } else {
+                this.agentId = this.agents[0].id
+            }
+            this.refresh(this.agentId);
+        }
     },
     template: document.getElementById('dashboard-template').innerHTML
 })
