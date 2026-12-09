@@ -1,10 +1,10 @@
-from .base_request import *
-from .constants import AI_BOOKER_API_URL, AI_BOOKER_API_SECRET
+import grpc
+from service import aibooker_pb2_grpc
+from service import aibooker_pb2
 
-def __request(method, endpoint, data=None):
-    headers = {"X-Webhook-Secret": AI_BOOKER_API_SECRET}
-    return base_request(f'{AI_BOOKER_API_URL}{endpoint}', method, headers=headers, data=data)
+SOCKET_PATH = "/tmp/aibooker_service.sock"
 
 def get_status_details(agent_id=''):
-    response = __request("GET", f'/service/status-details/{agent_id}')
-    return response.json()
+    with grpc.insecure_channle(f"unix://{SOCKET_PATH}") as channel:
+        stub = aibooker_pb2_grpc.AIBookerStub(channel)
+        return stub.GetStatus(aibooker_pb2.StatusRequest(agent_id))

@@ -15,6 +15,7 @@ limiter = Limiter(
 
 api_bp = Blueprint("api", __name__, url_prefix="/api/v1")
 
+
 @api_bp.before_request
 def access_validation():
     ALLOWED_HOSTS = str.split(current_app.config['ALLOWED_HOSTS'], ',')

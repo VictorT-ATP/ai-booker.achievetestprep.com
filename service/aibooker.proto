@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+service AIBooker {
+  rpc GetStatus (StatusRequest) returns (StatusReply) {}
+}
+
+message StatusRequest {
+  string agent_id = 1;
+}
+
+message StatusReply {
+  string status = 1;
+}
