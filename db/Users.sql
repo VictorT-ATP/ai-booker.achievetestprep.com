@@ -6,11 +6,14 @@
 
 CREATE TABLE users (
 	id INT AUTO_INCREMENT PRIMARY KEY,
-	email text NOT NULL,
-	full_name text NULL,
+	email VARCHAR(255) NOT NULL,
+	full_name VARCHAR(255) NULL,
+	google_sub VARCHAR(255) NULL,
+	is_active BOOLEAN DEFAULT true NOT NULL,
 	created_at DATETIME DEFAULT now() NOT NULL,
 	last_seen_at DATETIME NULL,
-	must_change_password bool DEFAULT false NOT NULL
+	CONSTRAINT users_email_key UNIQUE (email),
+	CONSTRAINT users_google_sub_key UNIQUE (google_sub)
 );
 
 

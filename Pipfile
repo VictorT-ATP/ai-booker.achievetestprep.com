@@ -6,15 +6,16 @@ name = "pypi"
 [packages]
 flask = "*"
 dotenv = "*"
-flask-limiter = "*"
 requests = "*"
 elevenlabs = "*"
 flask-login = "*"
+authlib = "*"
 werkzeug = "*"
 flask-sqlalchemy = "*"
 mypy = "*"
 sqlalchemy = "*"
 mysqlclient = "*"
+flask-limiter = "*"
 
 [dev-packages]
 

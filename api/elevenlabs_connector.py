@@ -1,8 +1,9 @@
 from elevenlabs.client import ElevenLabs
-from .constants import ELEVENLABS_APIKEY
+from .settings import get_setting
 
 def get_agents():
-    elevenlabs = ElevenLabs(api_key=ELEVENLABS_APIKEY)
+    agent_settings = get_setting("AGENTS")
+    elevenlabs = ElevenLabs(api_key=agent_settings.get("ELEVENLABS_API_KEY",""))
     agents_list = elevenlabs.conversational_ai.agents.list()
     agents = []
     for agent in agents_list.agents:

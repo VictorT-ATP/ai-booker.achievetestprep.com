@@ -1,23 +1,22 @@
 import mimetypes
-from flask import Flask, render_template, request, redirect, url_for, flash
-from dotenv import load_dotenv
+import os
 from logging.config import dictConfig
 import logging
 
+from dotenv import load_dotenv
+
+# Load .env before importing modules that read environment variables at import time
+load_dotenv()
+
+from flask import Flask, request, redirect, url_for
+from flask_login import LoginManager, current_user  # type: ignore[import-untyped]
+
 from api.urls import api_bp
 from portal.urls import portal_bp
-import os
+from portal.auth import init_oauth
+from api.sys_config import ALLOWED_HOSTS
+from security import Base, engine, get_user_by_id
 
-from portal.constants import ALLOWED_HOSTS, AUTH_SECRET, DATABASE_URI
-from flask_login import LoginManager, login_user, current_user  # type: ignore[import-untyped]
-
-from sqlalchemy import create_engine, func, select
-from sqlalchemy import String, Integer
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
-from werkzeug.security import generate_password_hash, check_password_hash
-from datetime import datetime
-
-load_dotenv()
 mimetypes.add_type('text/javascript', '.js')
 
 dictConfig(
@@ -48,86 +47,49 @@ dictConfig(
 
 app = Flask(__name__, template_folder="portal/templates")
 
-# Essential configuration for cookies and sessions
-app.config['SECRET_KEY'] = AUTH_SECRET
-
 # Initialize Flask-Login
 login_manager = LoginManager()
-login_manager.login_view = 'login'  # Redirects unauthorized users here
+login_manager.login_view = 'portal.login'  # Redirects unauthorized users here
 login_manager.init_app(app)
 
-class Base(DeclarativeBase):
-    pass
 
-
-def get_user(username):
-    with SessionLocal() as session:
-        user = select(User).where(User.username == username)
-        return session.scalars(user).first()
-
-
-def get_user_by_id(user_id):
-    with SessionLocal() as session:
-        user = select(User).where(User.id == user_id)
-        return session.scalars(user).first()
-
-
-class User(Base):
-    __tablename__ = "users"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    username: Mapped[str] = mapped_column(String(50), nullable=False)
-    password_hash : Mapped[str] = mapped_column(String(100), unique=False, nullable=False)
-    is_active: Mapped[bool] = mapped_column(default=True)
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
-
-    def __repr__(self) -> str:
-        return f"User(id={self.id.l!r}, name={self.username!r})"
-
-    def set_password(self, password):
-        self.password_hash = generate_password_hash(password)
-
-    def check_password(self, password):
-        return check_password_hash(self.password_hash, password)
-
-    def save(self):
-        with SessionLocal() as session:
-            with session.begin():  # Starts and automatically commits the transaction
-                session.add(self)
-
-
-# Create tables in the MySQL database if they do not
-print(DATABASE_URI)
-app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URI
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-engine = create_engine(
-    DATABASE_URI,
-    pool_pre_ping=True,
-    pool_recycle=280,
-    echo=True # Set to True to see raw SQL logs in your console
-)
-
-# Create a session factory
-SessionLocal = sessionmaker(bind=engine)
-
-# Required user loader function for Flask-Login session tracking
 @login_manager.user_loader
 def load_user(user_id):
-    return get_user_by_id(user_id)
-#  End of Security ----------------------------*********
+    """Rebuild current_user from the session cookie on every request."""
+    try:
+        return get_user_by_id(int(user_id))
+    except (TypeError, ValueError):
+        return None
+
 
 @app.before_request
 def access_validation():
-    public_endpoints = ['login', 'static', 'register']
+    public_endpoints = {
+        'portal.login',
+        'portal.google_login',
+        'portal.google_callback',
+        'static',
+    }
     if request.endpoint in public_endpoints:
         return None # Allow the request to pass through normally
     if not current_user.is_authenticated:
-        return redirect(url_for('login'))
+        return redirect(url_for('portal.login'))
     return None
 
 def create_app():
+    # Sessions must be signed; login_user() cannot write a session without this.
+    app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.getenv("SECRET_KEY")
+    if not app.secret_key:
+        app.logger.warning(
+            "FLASK_SECRET_KEY is not set; using an insecure development key.")
+        app.secret_key = "dev-only-insecure-secret-key"
+
+    # Google sign-in (OpenID Connect)
+    init_oauth(app)
+
     # Urls Registration
     app.register_blueprint(api_bp)
+    app.register_blueprint(portal_bp)
     #
     app.jinja_env.variable_start_string = '[['
     app.jinja_env.variable_end_string = ']]'
