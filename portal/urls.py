@@ -60,7 +60,10 @@ def settings():
 def login():
     if current_user.is_authenticated:
         return redirect(url_for('portal.index'))
-    return render_template('login.html')
+    data = {
+        'title': 'Sign in'
+    }
+    return render_template('login.html', **data)
 
 
 @portal_bp.route('/auth/google')

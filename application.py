@@ -52,6 +52,11 @@ login_manager = LoginManager()
 login_manager.login_view = 'portal.login'  # Redirects unauthorized users here
 login_manager.init_app(app)
 
+# Urls Registration
+app.register_blueprint(api_bp)
+app.register_blueprint(portal_bp)
+app.jinja_env.variable_start_string = '[['
+app.jinja_env.variable_end_string = ']]'
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -86,13 +91,7 @@ def create_app():
 
     # Google sign-in (OpenID Connect)
     init_oauth(app)
-
-    # Urls Registration
-    app.register_blueprint(api_bp)
-    app.register_blueprint(portal_bp)
     #
-    app.jinja_env.variable_start_string = '[['
-    app.jinja_env.variable_end_string = ']]'
     app.logger.setLevel(logging.DEBUG if os.getenv(
         "FLASK_DEBUG", "true").lower() == "true" else logging.INFO)
     app.config['ALLOWED_HOSTS'] = ALLOWED_HOSTS
