@@ -14,7 +14,7 @@ from flask_login import LoginManager, current_user  # type: ignore[import-untype
 from api.urls import api_bp
 from portal.urls import portal_bp
 from portal.auth import init_oauth
-from api.sys_config import ALLOWED_HOSTS
+from api.sys_config import ALLOWED_HOSTS, FLASK_SECRET_KEY
 from security import Base, engine, get_user_by_id
 
 mimetypes.add_type('text/javascript', '.js')
@@ -81,27 +81,46 @@ def access_validation():
         return redirect(url_for('portal.login'))
     return None
 
-def create_app():
-    # Sessions must be signed; login_user() cannot write a session without this.
-    app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.getenv("SECRET_KEY")
-    if not app.secret_key:
-        app.logger.warning(
-            "FLASK_SECRET_KEY is not set; using an insecure development key.")
-        app.secret_key = "dev-only-insecure-secret-key"
+def configure_app(flask_app=None):
+    """Configure the Flask app (safe to call multiple times).
 
-    # Google sign-in (OpenID Connect)
-    init_oauth(app)
-    #
-    app.logger.setLevel(logging.DEBUG if os.getenv(
+    This does not touch the database so it can run at import time.
+    """
+    flask_app = flask_app or app
+    # Sessions must be signed; login_user() cannot write a session without this.
+    if not flask_app.secret_key:
+        flask_app.secret_key = FLASK_SECRET_KEY or os.getenv("SECRET_KEY")
+    if not flask_app.secret_key:
+        flask_app.logger.warning(
+            "FLASK_SECRET_KEY is not set; using an insecure development key.")
+        flask_app.secret_key = "dev-only-insecure-secret-key"
+
+    # Google sign-in (OpenID Connect). Must run for both `python application.py`
+    # and `flask --app application:app run` (the latter imports this module but
+    # does not call create_app() by itself).
+    init_oauth(flask_app)
+    flask_app.logger.setLevel(logging.DEBUG if os.getenv(
         "FLASK_DEBUG", "true").lower() == "true" else logging.INFO)
-    app.config['ALLOWED_HOSTS'] = ALLOWED_HOSTS
+    flask_app.config['ALLOWED_HOSTS'] = ALLOWED_HOSTS
+    return flask_app
+
+
+def create_app():
+    """Configure and return the module-level Flask app.
+
+    Safe to call multiple times (tests call it after patching config).
+    """
+    configure_app(app)
     with app.app_context():
         # This scans your models and creates the "users" table if it doesn't exist
         Base.metadata.create_all(engine)
     return app
 
 
+# Initialize OAuth/config for module-level app usage (e.g. `flask --app application:app run`).
+#configure_app(app)
+create_app()
+
 
 if __name__ == "__main__":
-    main_app = create_app()
-    main_app.run(port=5000, debug=True)
+    create_app().run(port=5000, debug=True)

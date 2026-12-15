@@ -38,6 +38,10 @@
   background: var(--color-light-primary);
 }
 
+main {
+  height: calc(100vh - 19rem);
+}
+
 button.bg-light-primary:hover {
   background: var(--color-medium-primary);
 }

@@ -61,7 +61,7 @@ def login():
     if current_user.is_authenticated:
         return redirect(url_for('portal.index'))
     data = {
-        'title': 'Sign in'
+        'title': 'Sign in',
     }
     return render_template('login.html', **data)
 

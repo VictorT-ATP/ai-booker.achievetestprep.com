@@ -16,7 +16,7 @@ class Base(DeclarativeBase):
 
 engine = create_engine(
     URL.create(
-        drivername="mysql+pymysql",
+        drivername="mysql+mysqldb",
         username=str(DB_CONFIG["user"]),
         password=str(DB_CONFIG["password"]),
         host=str(DB_CONFIG["host"]),
