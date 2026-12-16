@@ -10,17 +10,9 @@
         <option class="bg-gray-600 p-2" disabled value="-">
             > Select Agent <
         </option>
-        <option v-for="agent in agents" :value="agent.id" class="bg-gray-600 p-2">
-            {{agent.name}}
-        </option>
-            border: none;
-            background: var(--color-light-primary);
-            padding: .3rem;
-            border-radius: 20px;
-            font-size: .9rem;
-            text-align: right;
-            color: var(--color-primary);
-        ))}
+            <option v-for="agent in agents" :value="agent.id" class="bg-gray-600 p-2">
+                {{agent.name}}
+            </option>
         </select>
         <button class="pure-button color-primary bg-light-primary group-end" @click.stop="refresh(agentId)">Refresh</button>
     </div>

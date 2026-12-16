@@ -6,6 +6,10 @@ from flask import current_app, json
 
 from api.db import get_db_connector
 
+class ConfigurationError(Exception):
+    """Raised when a required configuration entry is missing or invalid."""
+    pass
+
 _TTL = 30  # seconds
 _cache = {}  # key -> (value, expires_at)
 

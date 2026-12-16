@@ -20,6 +20,10 @@
     1.2px 0.6px 1.5px -0.8px hsl(var(--color-shadow) / 0.31),
     3px 1.5px 3.8px -1.7px hsl(var(--color-shadow) / 0.31),
     7.2px 3.7px 9.1px -2.5px hsl(var(--color-shadow) / 0.31);
+  --radius-sm: .5rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 5rem;
+  --radius-xl: 15rem;
 }
 
 /* colors */
@@ -38,8 +42,24 @@
   background: var(--color-light-primary);
 }
 
-main {
-  height: calc(100vh - 19rem);
+.small-logo {
+  width: 5rem;
+  height: 10rem;
+  margin: auto;
+}
+
+.tiny-logo {
+  width: 3rem;
+  height: 3rem;
+  margin: 1rem;
+}
+
+.logo {
+  background: center / contain no-repeat url('imgs/atp-logo-light.svg');
+}
+
+.right {
+   margin: .5rem .5rem 0 auto;
 }
 
 button.bg-light-primary:hover {
@@ -61,11 +81,11 @@ option {
 }
 
 .group-start {
-  border-radius: 1rem 0 0 1rem;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
 }
 
 .group-end {
-  border-radius: 0 1rem 1rem 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 /* tags */
@@ -78,13 +98,13 @@ body {
   color: var(--color-secondary);
 }
 
-main {
+main.container {
   min-width: 60%;
   background: var(--color-light);
-  border-radius: 15px;
+  border-radius: var(--radius-md);
   margin-top: 1rem;
   border: 1px solid var(--color-medium-primary);
-  height: calc(100vh - 48rem);
+  height: calc(100vh - 19rem);
   min-height: max-content;
 }
 
@@ -92,6 +112,15 @@ main h1,
 main h2 {
   color: var(--color-primary);
   filter: saturate(0.75) brightness(1.7);
+}
+
+.login-container {
+    width: 25rem;
+    background: var(--color-light);
+    margin: 25vh auto 0 auto;
+    padding: 3rem 0;
+    border-radius: var(--radius-md);
+    border: solid var(--color-medium2-primary) 1.5px;
 }
 
 label {
@@ -105,20 +134,32 @@ label {
   align-items: center;
 }
 
-.mb-sm {
-  margin-bottom: var(--spacing-sm);
+.m-0 {
+  margin: 0;
 }
 
 .mb-0 {
   margin-bottom: 0 !important;
 }
 
+.mb-sm {
+  margin-bottom: var(--spacing-sm);
+}
+
 .mt-0 {
   margin-top: 0 !important;
 }
 
-.m-0 {
-  margin: 0;
+.mt-sm {
+  margin-top: var(--spacing-sm);
+}
+
+.mt-md {
+  margin-top: var(--spacing-md);
+}
+
+.mt-lg {
+  margin-top: var(--spacing-lg);
 }
 
 .pt-0 {
@@ -190,9 +231,9 @@ label {
 .pure-menu-link {
   color: var(--color-secondary);
   background-color: transparent;
-  border-radius: 7px;
+  border-radius: var(--radius-lg);
   position: relative; /* needed for the absolute ::after underline */
-  padding: 1.2rem 1rem;
+  padding: var(--spacing-sm);
 }
 
 .pure-menu-link:hover,
@@ -216,8 +257,13 @@ label {
 
 .button-secondary {
   color: var(--color-medium-secondary);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.button-google {
+  padding : var(--spacing-md);
+  border-radius: var(--radius-lg);
 }
 
 .align-right {
@@ -274,7 +320,7 @@ label {
   cursor: pointer;
   inset: 0;
   background: var(--color-medium-primary);
-  border-radius: 50px;
+  border-radius: var(--radius-xl);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   padding: 1rem;
   padding-left: 4.7rem;
@@ -290,7 +336,7 @@ label {
   width: 2.2em;
   inset: 0;
   background-color: white;
-  border-radius: 50px;
+  border-radius: var(--radius-xl);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }

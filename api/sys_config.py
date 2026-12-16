@@ -1,7 +1,7 @@
 import os
 
 SERVICE_URL = os.getenv('SERVICE_URL', 'http://localhost:8080')
-FLASK_SECRET_KEY = os.getenv('', '')
+FLASK_SECRET_KEY = os.getenv('FLASK_SECRET_KEY', '')
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS","")
 DB_CONFIG: dict[str, str | int] = {
     "host": os.getenv("STATS_HOST", ""),

@@ -21,12 +21,12 @@
     <title>AI Booker - [[ title ]] / Achieve Test Prep</title>
   </head>
   <body class="content">
+    <div alt="achieve small logo" class="right logo tiny-logo"></div>
     <div id="layout" class="pure-g">
-      <h2 class="pure-u-1 center color-primary">ANNA DIALER</h1>
-      <h3 class="pure-u-1 center color-secondary">AI BOOKER CONTROL CENTER</h3>
+      <h1 class="pure-u-1 center color-secondary mb-0">ANNA DIALER</h1>
+      <h3 class="pure-u-1 center color-secondary mt-0">AI BOOKER CONTROL CENTER</h3>
       
       <div class="pure-u-1 pure-g center">
-        {% if current_user.is_authenticated %}
         <nav class="pure-menu pure-menu-horizontal center responsive-menu">
           <input type="checkbox" id="menu-toggle" class="menu-toggle-input" />
           <label for="menu-toggle" class="menu-toggle-label pure-menu-link"
@@ -66,14 +66,13 @@
             {% if current_user.is_authenticated %}
             <li class="pure-menu-item py-sm">
               <a class="pure-menu-link" href="[[ url_for('portal.logout') ]]"
-                ><i class="fa-solid fa-right-from-bracket"></i>Logout</a
+                ><i class="fa-solid fa-right-from-bracket color-primary"></i>[[ current_user.full_name ]] (Logout)</a
               >
             </li>
             {% endif %}
           </ul>
         </nav>
-        {% endif %}
-        <main class="px-lg pure-u py-sm">
+        <main class="px-lg pure-u py-sm container">
           <h2 class="center mb-sm">[[ title ]]</h2>
           {% block body %} {% endblock %}
         </main>

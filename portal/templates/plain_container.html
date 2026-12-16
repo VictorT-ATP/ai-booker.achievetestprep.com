@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css"
+      integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="static/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>AI Booker / Achieve Test Prep</title>
+  </head>
+  <body class="content">
+    <div id="layout" class="pure-g py-lg login-container">
+      <div alt="achieve small logo" class="logo small-logo"></div>
+      <h2 class="pure-u-1 center color-primary">ANNA DIALER</h1>
+      <div class="pure-u-1 pure-g center">
+        <main class="px-lg pure-u py-sm">
+          <p class="center mb-sm">[[ title ]]</p>
+          {% block body %} {% endblock %}
+        </main>
+      </div>
+      
+    </div>
+  {% block script %} {% endblock %}
+</body>
+</html>

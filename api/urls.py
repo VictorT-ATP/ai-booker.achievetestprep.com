@@ -33,4 +33,7 @@ def get_status_endpoint():
 
 @api_bp.route("/agents")
 def get_agents_endpoint():
-    return get_agents()
+    try:
+        return get_agents()
+    except Exception as ex:
+        return str(ex), 404
