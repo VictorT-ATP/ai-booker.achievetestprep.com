@@ -1,5 +1,5 @@
 
-from flask import Blueprint, abort, current_app, request
+from flask import Blueprint, abort, current_app, jsonify, request
 from urllib.parse import urlparse
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -36,4 +36,4 @@ def get_agents_endpoint():
     try:
         return get_agents()
     except Exception as ex:
-        return str(ex), 404
+        return jsonify({"status": "failed", "error": str(ex)})

@@ -13,7 +13,7 @@ def index():
     data = {
         'title': 'Dashboard'
     }
-    return render_template('dashboard/index.html', **data)
+    return render_template('dashboard.html', **data)
 
 # features: Dialer Service
 @portal_bp.route('/call_service')
@@ -21,7 +21,7 @@ def call_service():
     data = {
         'title': 'Dialer Service'
     }
-    return render_template('call_service/index.html', **data)
+    return render_template('call_service.html', **data)
 
 # features: Test Zone
 @portal_bp.route('/test_zone')
@@ -29,7 +29,7 @@ def test_zone():
     data = {
         'title': 'Test Zone'
     }
-    return render_template('test_zone/index.html', **data)
+    return render_template('test_zone.html', **data)
 
 # features: Conversation Log
 @portal_bp.route('/conversations_log')
@@ -37,7 +37,7 @@ def conversations_log():
     data = {
         'title': 'Conversations'
     }
-    return render_template('conversations_log/index.html', **data)
+    return render_template('conversations_log.html', **data)
 
 # features: Statistics
 @portal_bp.route('/statistics')
@@ -45,7 +45,7 @@ def statistics():
     data = {
         'title': 'Statistics'
     }
-    return render_template('statistics/index.html', **data)
+    return render_template('statistics.html', **data)
 
 # features: Settings
 @portal_bp.route('/settings')
@@ -53,7 +53,7 @@ def settings():
     data = {
         'title': 'Settings'
     }
-    return render_template('settings/index.html', **data)
+    return render_template('settings.html', **data)
 
 
 @portal_bp.route('/login')

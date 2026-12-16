@@ -1,5 +1,6 @@
-import { fetchInfo } from './apiService.js'
-import { drawGraph} from "./graphDrawer.js";
+import { fetchInfo } from '../components/apiService.js'
+import { drawGraph } from "../components/drawGraph.js";
+import notifier from "../components/notify.js";
 // Set a new height
 const configBase = {
     backgroundColor: [
@@ -54,8 +55,10 @@ const app = Vue.createApp({
     },
     async mounted() {
         this.isLoadingAgents = true
-        this.agents = await fetchInfo('/api/v1/agents')
-        this.isLoadingAgents = false
+        this.fetchedAgents = await fetchInfo('/api/v1/agents')
+        if (this.fetchedAgents == null || this.fetchedAgents.status != "ok") {
+            notifier.notify(this.fetchedAgents.error);
+        }
         if(this.agents.length > 0) {
             const prevAgentId = localStorage.getItem(DEFAULT_AGENT_ID)
             if(prevAgentId && this.agents.filter(a=>a.id === prevAgentId).length > 0) {
@@ -65,6 +68,7 @@ const app = Vue.createApp({
             }
             this.refresh(this.agentId);
         }
+        this.isLoadingAgents = false
     },
     template: document.getElementById('dashboard-template').innerHTML
 })
