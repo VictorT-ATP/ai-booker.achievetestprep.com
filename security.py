@@ -33,10 +33,12 @@ class User(UserMixin, Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     email: Mapped[str] = mapped_column(
-        String(255), unique=True, nullable=False, index=True)
+        String(255), unique=True, nullable=False, index=True
+    )
     full_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     google_sub: Mapped[str | None] = mapped_column(
-        String(255), unique=True, nullable=True)
+        String(255), unique=True, nullable=True
+    )
     is_active: Mapped[bool] = mapped_column(default=True)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     last_seen_at: Mapped[datetime | None] = mapped_column(nullable=True)
@@ -88,8 +90,7 @@ def get_or_create_user(
         except IntegrityError:
             # Another request created the same account concurrently.
             session.rollback()
-            user = session.scalars(
-                select(User).where(User.email == email)).one()
+            user = session.scalars(select(User).where(User.email == email)).one()
 
         session.refresh(user)
         return user

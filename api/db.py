@@ -3,6 +3,7 @@ import MySQLdb
 from api.sys_config import DB_CONFIG
 from flask import current_app
 
+
 def get_db_connector():
     try:
         conn = MySQLdb.connect(**DB_CONFIG)

@@ -12,13 +12,14 @@ flask-login = "*"
 authlib = "*"
 werkzeug = "*"
 flask-sqlalchemy = "*"
-mypy = "*"
 sqlalchemy = "*"
 flask-limiter = "*"
 grpcio = "*"
 grpcio-tools = "*"
 
 [dev-packages]
+ruff = "*"
+mypy = "*"
 
 [requires]
 python_version = ">=3.14"

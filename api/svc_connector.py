@@ -1,10 +1,11 @@
 import grpc
-from service import aibooker_pb2_grpc
-from service import aibooker_pb2
+
+from service import aibooker_pb2, aibooker_pb2_grpc
 
 SOCKET_PATH = "/tmp/aibooker_service.sock"
 
-def get_status_details(agent_id=''):
-    with grpc.insecure_channle(f"unix://{SOCKET_PATH}") as channel:
+
+def get_status_details(agent_id=""):
+    with grpc.insecure_channel(f"unix://{SOCKET_PATH}") as channel:
         stub = aibooker_pb2_grpc.AIBookerStub(channel)
-        return stub.GetStatus(aibooker_pb2.StatusRequest(agent_id))
+        return stub.GetStatus(aibooker_pb2.StatusRequest(agent_id=agent_id))

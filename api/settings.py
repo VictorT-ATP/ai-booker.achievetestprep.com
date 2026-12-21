@@ -6,12 +6,16 @@ from flask import current_app, json
 
 from api.db import get_db_connector
 
+
 class ConfigurationError(Exception):
     """Raised when a required configuration entry is missing or invalid."""
+
     pass
+
 
 _TTL = 30  # seconds
 _cache = {}  # key -> (value, expires_at)
+
 
 def get_setting(key):
     now = time.monotonic()
@@ -19,14 +23,16 @@ def get_setting(key):
     if hit and hit[1] > now:
         return hit[0]
 
-    value = _fetch_setting(key)   # your existing query
+    value = _fetch_setting(key)  # your existing query
     _cache[key] = (value, now + _TTL)
     return value
+
 
 def set_setting(key, value):
     ok = _write_setting_to_db(key, value)
     if ok:
-        _cache.pop(key, None) 
+        _cache.pop(key, None)
+
 
 def _fetch_setting(key):
     result = None
@@ -45,6 +51,7 @@ def _fetch_setting(key):
             with current_app.app_context():
                 current_app.logger.error(ex)
     return result
+
 
 def _write_setting_to_db(key, value):
     success = False
