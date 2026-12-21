@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import service.aibooker_pb2 as aibooker__pb2
+from service import aibooker_pb2 as service_dot_aibooker__pb2
 
 GRPC_GENERATED_VERSION = '1.86.0'
 GRPC_VERSION = grpc.__version__
@@ -18,7 +18,7 @@ except ImportError:
 if _version_not_supported:
     raise RuntimeError(
         f'The grpc package installed is at version {GRPC_VERSION},'
-        + ' but the generated code in aibooker_pb2_grpc.py depends on'
+        + ' but the generated code in service/aibooker_pb2_grpc.py depends on'
         + f' grpcio>={GRPC_GENERATED_VERSION}.'
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
@@ -36,8 +36,8 @@ class AIBookerStub:
         """
         self.GetStatus = channel.unary_unary(
                 '/AIBooker/GetStatus',
-                request_serializer=aibooker__pb2.StatusRequest.SerializeToString,
-                response_deserializer=aibooker__pb2.StatusReply.FromString,
+                request_serializer=service_dot_aibooker__pb2.StatusRequest.SerializeToString,
+                response_deserializer=service_dot_aibooker__pb2.StatusReply.FromString,
                 _registered_method=True)
 
 
@@ -55,8 +55,8 @@ def add_AIBookerServicer_to_server(servicer, server):
     rpc_method_handlers = {
             'GetStatus': grpc.unary_unary_rpc_method_handler(
                     servicer.GetStatus,
-                    request_deserializer=aibooker__pb2.StatusRequest.FromString,
-                    response_serializer=aibooker__pb2.StatusReply.SerializeToString,
+                    request_deserializer=service_dot_aibooker__pb2.StatusRequest.FromString,
+                    response_serializer=service_dot_aibooker__pb2.StatusReply.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -84,8 +84,8 @@ class AIBooker:
             request,
             target,
             '/AIBooker/GetStatus',
-            aibooker__pb2.StatusRequest.SerializeToString,
-            aibooker__pb2.StatusReply.FromString,
+            service_dot_aibooker__pb2.StatusRequest.SerializeToString,
+            service_dot_aibooker__pb2.StatusReply.FromString,
             options,
             channel_credentials,
             insecure,

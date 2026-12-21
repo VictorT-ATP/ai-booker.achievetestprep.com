@@ -22,11 +22,15 @@ def _load_allowed_login_domains() -> list[str]:
     except Exception:
         # Import-time/config-load failures (e.g. no app context/DB) should not
         # prevent the module from loading; enforce no domains until configured.
-        logger.warning("Could not load LOGIN_DOMAINS setting; defaulting to no allowed domains.")
+        logger.warning(
+            "Could not load LOGIN_DOMAINS setting; defaulting to no allowed domains."
+        )
         return []
     if login_domains_settings is None:
         return []
-    return [d.strip().lower() for d in str(login_domains_settings).split(",") if d.strip()]
+    return [
+        d.strip().lower() for d in str(login_domains_settings).split(",") if d.strip()
+    ]
 
 
 # Only verified Google emails from these domains may sign in.
@@ -53,7 +57,8 @@ def init_oauth(app) -> OAuth:
     if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
         app.logger.warning(
             "GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET are not set; "
-            "Google sign-in will not work.")
+            "Google sign-in will not work."
+        )
     return oauth
 
 

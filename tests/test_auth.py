@@ -60,7 +60,8 @@ class AuthFlowTest(unittest.TestCase):
 
     def test_user_model_is_authenticated(self):
         user = security.get_or_create_user(
-            email="model@achievetestprep.com", full_name="Model User")
+            email="model@achievetestprep.com", full_name="Model User"
+        )
         self.assertTrue(user.is_authenticated)
         self.assertTrue(user.is_active)
         self.assertEqual(user.get_id(), str(user.id))
@@ -70,8 +71,7 @@ class AuthFlowTest(unittest.TestCase):
             self.assertFalse(current_user.is_authenticated)
 
     def test_user_loader_restores_authenticated_user(self):
-        user = security.get_or_create_user(
-            email="loader@achievetestprep.com")
+        user = security.get_or_create_user(email="loader@achievetestprep.com")
         client = self._client()
         with client.session_transaction() as session:
             session["_user_id"] = str(user.id)
@@ -89,8 +89,7 @@ class AuthFlowTest(unittest.TestCase):
         self.assertIn(b"/auth/google", response.data)
 
     def test_logout_clears_session(self):
-        user = security.get_or_create_user(
-            email="logout@achievetestprep.com")
+        user = security.get_or_create_user(email="logout@achievetestprep.com")
         client = self._client()
         with client.session_transaction() as session:
             session["_user_id"] = str(user.id)
@@ -113,16 +112,14 @@ class AuthFlowTest(unittest.TestCase):
 
     def test_allowed_domain_signs_user_in_and_creates_account(self):
         client = self._client()
-        response = self._callback(
-            client, email="alice@achievetestprep.com")
+        response = self._callback(client, email="alice@achievetestprep.com")
 
         self.assertEqual(response.status_code, 302)
         self.assertTrue(response.headers["Location"].endswith("/"))
         with client.session_transaction() as session:
             self.assertIn("_user_id", session)
 
-        self.assertIsNotNone(
-            security.get_user_by_email("alice@achievetestprep.com"))
+        self.assertIsNotNone(security.get_user_by_email("alice@achievetestprep.com"))
         self.assertEqual(client.get("/").status_code, 200)
 
     def test_disallowed_domain_is_rejected(self):
@@ -138,7 +135,8 @@ class AuthFlowTest(unittest.TestCase):
     def test_unverified_email_is_rejected(self):
         client = self._client()
         response = self._callback(
-            client, email="alice@achievetestprep.com", verified=False)
+            client, email="alice@achievetestprep.com", verified=False
+        )
 
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login", response.headers["Location"])
@@ -146,8 +144,7 @@ class AuthFlowTest(unittest.TestCase):
             self.assertNotIn("_user_id", session)
 
     def test_is_allowed_email(self):
-        self.assertTrue(
-            portal.auth.is_allowed_email("Person@AchieveTestPrep.com"))
+        self.assertTrue(portal.auth.is_allowed_email("Person@AchieveTestPrep.com"))
         self.assertFalse(portal.auth.is_allowed_email("person@evil.com"))
         self.assertFalse(portal.auth.is_allowed_email("not-an-email"))
 

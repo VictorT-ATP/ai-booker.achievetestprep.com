@@ -9,5 +9,6 @@ message StatusRequest {
 }
 
 message StatusReply {
-  string status = 1;
+  int64 status = 1;
+  string message = 2;
 }
