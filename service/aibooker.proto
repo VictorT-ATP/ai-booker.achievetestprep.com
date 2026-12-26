@@ -2,6 +2,9 @@ syntax = "proto3";
 
 service AIBooker {
   rpc GetStatus (StatusRequest) returns (StatusReply) {}
+  rpc StartDialer (DialerControlRequest) returns (DialerStatusReply) {}
+  rpc StopDialer (DialerControlRequest) returns (DialerStatusReply) {}
+  rpc GetDialerStatus (DialerControlRequest) returns (DialerStatusReply) {}
 }
 
 message StatusRequest {
@@ -11,4 +14,26 @@ message StatusRequest {
 message StatusReply {
   int64 status = 1;
   string message = 2;
+}
+
+message DialerControlRequest {
+  int32 interval_minutes = 1;
+  string window_start = 2;
+  string window_end = 3;
+}
+
+message DialerStatusReply {
+  bool ok = 1;
+  bool running = 2;
+  bool stopping = 3;
+  string message = 4;
+  string started_at = 5;
+  string last_run_at = 6;
+  string last_success_at = 7;
+  string last_error = 8;
+  int64 runs = 9;
+  string next_run_at = 10;
+  int32 interval_minutes = 11;
+  string window_start = 12;
+  string window_end = 13;
 }

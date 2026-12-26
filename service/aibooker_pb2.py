@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16service/aibooker.proto\"!\n\rStatusRequest\x12\x10\n\x08\x61gent_id\x18\x01 \x01(\t\".\n\x0bStatusReply\x12\x0e\n\x06status\x18\x01 \x01(\x03\x12\x0f\n\x07message\x18\x02 \x01(\t27\n\x08\x41IBooker\x12+\n\tGetStatus\x12\x0e.StatusRequest\x1a\x0c.StatusReply\"\x00\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16service/aibooker.proto\"!\n\rStatusRequest\x12\x10\n\x08\x61gent_id\x18\x01 \x01(\t\".\n\x0bStatusReply\x12\x0e\n\x06status\x18\x01 \x01(\x03\x12\x0f\n\x07message\x18\x02 \x01(\t\"Z\n\x14\x44ialerControlRequest\x12\x18\n\x10interval_minutes\x18\x01 \x01(\x05\x12\x14\n\x0cwindow_start\x18\x02 \x01(\t\x12\x12\n\nwindow_end\x18\x03 \x01(\t\"\x90\x02\n\x11\x44ialerStatusReply\x12\n\n\x02ok\x18\x01 \x01(\x08\x12\x0f\n\x07running\x18\x02 \x01(\x08\x12\x10\n\x08stopping\x18\x03 \x01(\x08\x12\x0f\n\x07message\x18\x04 \x01(\t\x12\x12\n\nstarted_at\x18\x05 \x01(\t\x12\x13\n\x0blast_run_at\x18\x06 \x01(\t\x12\x17\n\x0flast_success_at\x18\x07 \x01(\t\x12\x12\n\nlast_error\x18\x08 \x01(\t\x12\x0c\n\x04runs\x18\t \x01(\x03\x12\x13\n\x0bnext_run_at\x18\n \x01(\t\x12\x18\n\x10interval_minutes\x18\x0b \x01(\x05\x12\x14\n\x0cwindow_start\x18\x0c \x01(\t\x12\x12\n\nwindow_end\x18\r \x01(\t2\xee\x01\n\x08\x41IBooker\x12+\n\tGetStatus\x12\x0e.StatusRequest\x1a\x0c.StatusReply\"\x00\x12:\n\x0bStartDialer\x12\x15.DialerControlRequest\x1a\x12.DialerStatusReply\"\x00\x12\x39\n\nStopDialer\x12\x15.DialerControlRequest\x1a\x12.DialerStatusReply\"\x00\x12>\n\x0fGetDialerStatus\x12\x15.DialerControlRequest\x1a\x12.DialerStatusReply\"\x00\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,6 +35,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_STATUSREQUEST']._serialized_end=59
   _globals['_STATUSREPLY']._serialized_start=61
   _globals['_STATUSREPLY']._serialized_end=107
-  _globals['_AIBOOKER']._serialized_start=109
-  _globals['_AIBOOKER']._serialized_end=164
+  _globals['_DIALERCONTROLREQUEST']._serialized_start=109
+  _globals['_DIALERCONTROLREQUEST']._serialized_end=199
+  _globals['_DIALERSTATUSREPLY']._serialized_start=202
+  _globals['_DIALERSTATUSREPLY']._serialized_end=474
+  _globals['_AIBOOKER']._serialized_start=477
+  _globals['_AIBOOKER']._serialized_end=715
 # @@protoc_insertion_point(module_scope)

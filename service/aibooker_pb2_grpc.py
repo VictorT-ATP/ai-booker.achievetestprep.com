@@ -39,12 +39,45 @@ class AIBookerStub:
                 request_serializer=service_dot_aibooker__pb2.StatusRequest.SerializeToString,
                 response_deserializer=service_dot_aibooker__pb2.StatusReply.FromString,
                 _registered_method=True)
+        self.StartDialer = channel.unary_unary(
+                '/AIBooker/StartDialer',
+                request_serializer=service_dot_aibooker__pb2.DialerControlRequest.SerializeToString,
+                response_deserializer=service_dot_aibooker__pb2.DialerStatusReply.FromString,
+                _registered_method=True)
+        self.StopDialer = channel.unary_unary(
+                '/AIBooker/StopDialer',
+                request_serializer=service_dot_aibooker__pb2.DialerControlRequest.SerializeToString,
+                response_deserializer=service_dot_aibooker__pb2.DialerStatusReply.FromString,
+                _registered_method=True)
+        self.GetDialerStatus = channel.unary_unary(
+                '/AIBooker/GetDialerStatus',
+                request_serializer=service_dot_aibooker__pb2.DialerControlRequest.SerializeToString,
+                response_deserializer=service_dot_aibooker__pb2.DialerStatusReply.FromString,
+                _registered_method=True)
 
 
 class AIBookerServicer:
     """Missing associated documentation comment in .proto file."""
 
     def GetStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def StartDialer(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def StopDialer(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetDialerStatus(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -57,6 +90,21 @@ def add_AIBookerServicer_to_server(servicer, server):
                     servicer.GetStatus,
                     request_deserializer=service_dot_aibooker__pb2.StatusRequest.FromString,
                     response_serializer=service_dot_aibooker__pb2.StatusReply.SerializeToString,
+            ),
+            'StartDialer': grpc.unary_unary_rpc_method_handler(
+                    servicer.StartDialer,
+                    request_deserializer=service_dot_aibooker__pb2.DialerControlRequest.FromString,
+                    response_serializer=service_dot_aibooker__pb2.DialerStatusReply.SerializeToString,
+            ),
+            'StopDialer': grpc.unary_unary_rpc_method_handler(
+                    servicer.StopDialer,
+                    request_deserializer=service_dot_aibooker__pb2.DialerControlRequest.FromString,
+                    response_serializer=service_dot_aibooker__pb2.DialerStatusReply.SerializeToString,
+            ),
+            'GetDialerStatus': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetDialerStatus,
+                    request_deserializer=service_dot_aibooker__pb2.DialerControlRequest.FromString,
+                    response_serializer=service_dot_aibooker__pb2.DialerStatusReply.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -86,6 +134,87 @@ class AIBooker:
             '/AIBooker/GetStatus',
             service_dot_aibooker__pb2.StatusRequest.SerializeToString,
             service_dot_aibooker__pb2.StatusReply.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def StartDialer(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/AIBooker/StartDialer',
+            service_dot_aibooker__pb2.DialerControlRequest.SerializeToString,
+            service_dot_aibooker__pb2.DialerStatusReply.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def StopDialer(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/AIBooker/StopDialer',
+            service_dot_aibooker__pb2.DialerControlRequest.SerializeToString,
+            service_dot_aibooker__pb2.DialerStatusReply.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetDialerStatus(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/AIBooker/GetDialerStatus',
+            service_dot_aibooker__pb2.DialerControlRequest.SerializeToString,
+            service_dot_aibooker__pb2.DialerStatusReply.FromString,
             options,
             channel_credentials,
             insecure,
